@@ -1,0 +1,64 @@
+/*
+ * The page around the planner: banner, header, title band, intro, footer. Demo only.
+ * Look borrowed from uptownwaterloobia.com: white page, black square buttons and uppercase navigation,
+ * orange/yellow/coral from the logo as decoration, teal kicker. Font: Montserrat (the site's own, free from Google Fonts).
+ */
+:root {
+    --demo-primary: #004892;      /* the site's link blue (9:1 on white) */
+    --demo-primary-dark: #202124; /* near-black used for buttons, bars and the footer */
+    --demo-accent: #f58220;       /* logo orange: decoration only, never text on white */
+    --demo-yellow: #fdb913;
+    --demo-coral: #f26b5b;
+    --demo-teal: #52bdb5;
+    --demo-ink: #444444;
+    --demo-muted: #5f5f5f;
+    --demo-bg: #ffffff;
+    --demo-tint: #f3f3f3;
+    --demo-head: 'Montserrat', Helvetica, Arial, sans-serif;
+    --demo-body: 'Montserrat', Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--demo-bg); color: var(--demo-ink); font: 500 100%/1.6 var(--demo-body); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+a { color: var(--demo-primary-dark); }
+.demo-wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
+.skip { position: absolute; left: -999px; top: 0; background: #fff; padding: 8px 12px; z-index: 20; }
+.skip:focus { left: 8px; top: 8px; }
+
+/* KEEP: the demo banner stays visible on every page */
+.demo-banner { position: sticky; top: 0; z-index: 10; padding: 8px 16px; background: #111; color: #fff; font: 600 .85rem/1.35 system-ui, sans-serif; text-align: center; }
+.demo-banner strong { background: var(--demo-accent); color: #111; padding: 1px 8px; border-radius: 3px; margin-right: 8px; letter-spacing: .08em; }
+
+.demo-header { background: #fff; }
+.demo-header-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0 26px; flex-wrap: wrap; }
+.demo-logo { font: 700 1.5rem/1 var(--demo-head); color: var(--demo-primary); text-decoration: none; }
+.demo-logo img { display: block; width: min(361px, 70vw); height: auto; }
+.demo-nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.demo-nav a { color: var(--demo-ink); text-decoration: none; font-weight: 500; font-size: .95rem; letter-spacing: .02em; text-transform: uppercase; padding: 10px 0; }
+.demo-nav a:hover { color: #000; text-decoration: underline; text-decoration-color: var(--demo-accent); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+.demo-title { padding: 0 0 8px; }
+.demo-title-in { display: grid; grid-template-columns: minmax(240px, 260px) 1fr; min-height: 300px; background: #000; color: #fff; }
+.demo-title-panel { padding: 40px 24px; align-self: end; }
+.demo-kicker { margin: 0 0 12px; color: var(--demo-teal); font: 700 1.25rem/1.25 var(--demo-head); }
+.demo-title h1 { margin: 0; font: 700 clamp(1.8rem, 3.4vw, 2.4rem)/1.1 var(--demo-head); }
+.demo-title-art { position: relative; overflow: hidden; background: linear-gradient(120deg, #fdb913 0%, #f58220 55%, #f26b5b 100%); }
+.demo-title-art .blob { position: absolute; border-radius: 50%; background: #fff; opacity: .22; }
+.demo-title-art .b1 { width: 260px; height: 260px; right: 8%; top: -60px; }
+.demo-title-art .b2 { width: 160px; height: 160px; left: 14%; bottom: -40px; }
+.demo-title-art .b3 { width: 90px; height: 90px; left: 46%; top: 30%; }
+@media (max-width: 720px) {
+    .demo-title-in { grid-template-columns: 1fr; min-height: 0; }
+    .demo-title-art { height: 110px; order: -1; }
+    .demo-title-panel { padding: 24px 20px 28px; }
+}
+.demo-intro { padding: 48px 0 12px; }
+.demo-intro h2 { margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid #222; max-width: 540px; font: 700 1.5rem/1.2 var(--demo-head); color: #222; }
+.demo-intro p { max-width: 62ch; margin: 0; color: var(--demo-muted); }
+
+.demo-footer { background: #f1f1f1; color: #444; padding: 40px 0; margin-top: 56px; text-align: center; }
+.demo-footer a { color: var(--demo-primary); }
+.demo-footer p { margin: 0 0 8px; }
+.demo-footer .demo-legal { font-size: .85rem; max-width: 80ch; margin: 0 auto; color: #555; }
+:focus-visible { outline: 3px solid var(--demo-primary); outline-offset: 2px; }

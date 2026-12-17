@@ -1,0 +1,75 @@
+/*
+ * The planner's look for Uptown Waterloo: white page, black bars and square buttons, blue links, Montserrat.
+ * Tokens first; the few rules below match the site's black uppercase buttons and its round date badges.
+ */
+#plan {
+    --st-primary: #004892;
+    --st-header-bg: #202124;
+    --st-header-title: #ffffff;
+    --st-text: #333333;
+    --st-muted: #5f5f5f;
+    --st-bg: transparent;
+    --st-border: #d6d6d6;
+    --st-radius: 0px;
+    --st-font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+    --st-font-size: inherit;
+    --st-line-height: 1.55;
+    width: min(1200px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 24px 0 0;
+}
+/* Buttons: black, square, uppercase, like "View all upcoming events" */
+#plan .st-survey-submit,
+#plan .st-button {
+    background: #202124;
+    color: #fff;
+    border: 2px solid #202124;
+    border-radius: 0;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    font-weight: 500;
+}
+#plan .st-survey-submit:hover,
+#plan .st-button:hover { background: #000; border-color: var(--demo-accent); }
+#plan .st-survey-submit:disabled,
+#plan .st-button:disabled { background: #6b6b6b; border-color: #6b6b6b; }
+/* Orange rule under each day title, picked up from the logo */
+#plan .st-day-title { border-bottom: 4px solid var(--demo-accent); }
+
+/* ---- Split layout: the questions on the left, the plan on the right (see js/templates.js) ---- */
+#plan {
+    display: grid;
+    grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: start;
+}
+#plan > * { grid-column: 2; }                                   /* progress, plan, errors and notices go on the right */
+#plan > .st-survey { grid-column: 1; grid-row: 1; padding: 0; }  /* the form goes on the left ... */
+#plan > .st-survey .st-fields { grid-template-columns: minmax(0, 1fr); }  /* ... one question per row */
+#plan > .split { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; }
+.split-aside { grid-column: 1; position: sticky; top: 56px; }   /* 56px keeps it clear of the DEMO banner */
+.split-main { grid-column: 2; min-width: 0; }
+/* While a plan streams in, the summary is shown with the progress; the plan's own copy is hidden until the progress is gone */
+#plan > .split-progress ~ .split-plan > .split-aside { display: none; }
+#plan .split-aside-title { margin: 0 0 8px; font-size: 1.25em; }
+#plan .split-trip { margin: 0 0 16px; color: var(--st-muted); }
+#plan .split-trip strong { color: var(--st-text); }
+#plan .split-aside .st-actions, #plan .split-aside .st-restart-row { margin: 0 0 12px; padding: 0; }
+/* Before there is a plan, say what the right-hand side is for */
+#plan[data-st-state='survey']::after,
+#plan[data-st-state='creating']::after {
+    content: 'Your day-by-day plan will appear here.';
+    grid-column: 2; grid-row: 1;
+    padding: 40px 24px;
+    border: 1px dashed var(--st-border);
+    border-radius: var(--st-radius);
+    color: var(--st-muted);
+    text-align: center;
+}
+@media (max-width: 860px) {
+    #plan { grid-template-columns: minmax(0, 1fr); }
+    #plan > *, #plan > .st-survey, #plan > .split { grid-column: 1; grid-row: auto; }
+    #plan > .split { grid-template-columns: minmax(0, 1fr); }
+    .split-aside, .split-main { grid-column: 1; position: static; }
+    #plan[data-st-state='survey']::after, #plan[data-st-state='creating']::after { display: none; }
+}
